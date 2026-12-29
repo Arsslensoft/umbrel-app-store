@@ -1,0 +1,26 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: klavidor-server_server_1
+      APP_PORT: 8080
+      # The phone app and the browser extension have no Umbrel login. These paths check their own
+      # sign-ins; the web pages stay behind the Umbrel login.
+      PROXY_AUTH_WHITELIST: "/kem/*,/.well-known/*"
+
+  server:
+    image: ghcr.io/arsslensoft/klavidor-server:0.6.0@sha256:5c0b263e1df6d63f10e1a3bd0f3be83831f3edd3a57ba1bda6cb1a5b316a89be
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 70s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      KEMLOCK_DOMAIN: https://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      KEMLOCK_SIGNUPS_ALLOWED: "false"
+      KEMLOCK_IP_HEADER: X-Forwarded-For
+      KEMLOCK_TRUSTED_PROXIES: ${GATEWAY_IP}
+    volumes:
+      - ${APP_DATA_DIR}/data/server:/data
