@@ -11,7 +11,7 @@ environment:
       The https:// address people open. Set it before you create accounts: changing it later signs every device out and stops passkeys and security keys from working.
 category: files
 name: Klavidor Server
-version: "0.7.0"
+version: "0.7.1"
 tagline: Encrypted sync for the Klavidor password manager
 description: >-
   Klavidor Server is a self-hosted, end-to-end encrypted server and web vault for the Klavidor password manager and authenticator. It syncs logins, one-time codes, passkeys and files between your devices, and shares them with family or a team.

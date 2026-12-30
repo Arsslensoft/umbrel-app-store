@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_WHITELIST: "/kem/*,/.well-known/*"
 
   server:
-    image: ghcr.io/arsslensoft/klavidor-server:0.7.0@sha256:8dc8f7bf7cc07d6860add5e6cb9d08115657225141f8ea9006a09ed7a167bdd0
+    image: ghcr.io/arsslensoft/klavidor-server:0.7.1@sha256:99ec67bb4f35a03b1412d75e6625728b491d3d5d1834ad00d103febca032745a
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 70s
